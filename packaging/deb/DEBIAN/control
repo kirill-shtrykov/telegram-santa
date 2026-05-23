@@ -1,0 +1,7 @@
+Package: telegram-santa
+Version: VERSION
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Kirill Shtrykov <kirill@shtrykov.com>
+Description: Telegram Secret Santa bot

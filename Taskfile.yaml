@@ -1,0 +1,38 @@
+---
+version: "3"
+
+env:
+  VERSION:
+    sh: git describe --tags --dirty --always | sed 's/^v//'
+  GOOS: linux
+  GOARCH: amd64
+  CGO_ENABLED: 0
+tasks:
+  build:
+    desc: Build binary
+    cmds:
+      - >
+        go build
+        -ldflags "-X main.version=$VERSION"
+        -o dist/telegram-santa
+        ./cmd/telegram-santa
+  deb:
+    deps:
+      - build
+    cmds:
+      - rm -rf dist/deb
+      - mkdir -p dist/deb/usr/bin
+      - mkdir -p dist/deb/lib/systemd/system/
+      - cp dist/telegram-santa dist/deb/usr/bin/
+      - cp -r packaging/deb/DEBIAN dist/deb/
+      - cp packaging/deb/systemd/telegram-santa.service dist/deb/lib/systemd/system/
+      - sed -i "s/VERSION/${VERSION}/" dist/deb/DEBIAN/control
+      - dpkg-deb --build --root-owner-group dist/deb dist/telegram-santa_${VERSION}_${GOARCH}.deb
+  lint:
+    desc: Run linter
+    cmds:
+      - golangci-lint run --fix
+  generate:
+    desc: Generate SQL code
+    cmds:
+      - sqlc generate

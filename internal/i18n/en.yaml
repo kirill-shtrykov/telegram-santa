@@ -1,0 +1,31 @@
+---
+ho: Ho, ho, ho!
+greetings: Well, well! Hello there!
+ask-name: What is name?
+yes: "Yes"
+no: "No"
+is-correct: It's correct?
+hm: Hm...
+lets-try-again: "Let's try again..."
+great: Great!
+lets-tell-rules: Let me tell you the rules!
+rules: |
+  To make sure no one ends up with a completely useless gift,
+  you will need to think about your gift now.
+  Gift price: {{ .Price }} €
+  Describe it in detail. You can attach an image or even a link.
+
+  Later, when everyone who wants to participate has sent their wishes,
+  each person will receive the name of the person they are giving a gift to, along with their wishes.
+  Don't tell anyone - after all, it's Secret Santa 🎅!
+
+  The gift should be handed over to the organizer.
+  If it's possible to do so discreetly, without revealing the Secret Santa,
+  you can bring the gift on the day of the meeting.
+  Otherwise, it's better to take care of it in advance!
+read-again: Try reading it again. Take your time...
+is-clear: Is everything clear?
+good: Good.
+ask-present: Tell me, what gift would you like?
+write: I’ll write everything down now, just need to find a pen.
+wait: In the meantime, wait for the other participants, and I’ll tell you who you’ll be giving a gift to!

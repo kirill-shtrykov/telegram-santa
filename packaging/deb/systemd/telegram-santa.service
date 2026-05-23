@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Santa Bot
+After=multi-user.target
+
+[Service]
+User=telegram-santa
+Group=telegram-santa
+Type=simple
+EnvironmentFile=/etc/telegram-santa/telegram-santa.env
+StateDirectory=telegram-santa
+ExecStart=/usr/bin/telegram-santa
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,36 @@
+#!/bin/sh
+set -e
+
+USER=telegram-santa
+GROUP=telegram-santa
+CONF_DIR=/etc/telegram-santa
+CONF_FILE=$CONF_DIR/telegram-santa.env
+
+mkdir -p "$CONF_DIR"
+chmod 0755 "$CONF_DIR"
+
+if [ ! -f "$CONF_FILE" ]; then
+    cat > "$CONF_FILE" <<EOF
+# Telegram Santa configuration
+TELESANTA_WEBHOOK_TOKEN=
+TELESANTA_BOT_TOKEN=
+TELESANTA_LANG=en
+EOF
+    chmod 0644 "$CONF_FILE"
+fi
+
+if ! getent group "$GROUP" >/dev/null; then
+    addgroup --system "$GROUP"
+fi
+
+if ! getent passwd "$USER" >/dev/null; then
+    adduser \
+        --system \
+        --ingroup "$GROUP" \
+        --home /nonexistent \
+        --no-create-home \
+        --shell /usr/sbin/nologin \
+        "$USER"
+fi
+
+systemctl daemon-reload
