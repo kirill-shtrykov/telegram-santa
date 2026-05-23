@@ -21,6 +21,7 @@ func (s *Service) SaveData(ctx context.Context, data map[string]string) error {
 		if !ok || v == "" {
 			return "", fmt.Errorf("%q: %w", key, ErrNotFound)
 		}
+
 		return v, nil
 	}
 
@@ -28,6 +29,7 @@ func (s *Service) SaveData(ctx context.Context, data map[string]string) error {
 	if err != nil {
 		return err
 	}
+
 	eventID, err := uuid.Parse(eventStr)
 	if err != nil {
 		return fmt.Errorf("invalid event ID %q: %w", eventStr, err)

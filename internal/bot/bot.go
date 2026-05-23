@@ -26,7 +26,7 @@ func (b *TelegramBot) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	t := r.Header.Get("X-Telegram-Bot-Api-Secret-Token")
 	if t != b.WebhookToken {
-		log.Error("wrong webhook token:", log.String("token", t))
+		log.Error("wrong webhook token")
 		w.WriteHeader(http.StatusUnauthorized)
 		fmt.Fprint(w, "401 Unauthorized")
 

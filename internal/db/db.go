@@ -10,8 +10,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/kirill-shtrykov/telegram-santa/internal/db/generated"
 	"github.com/kirill-shtrykov/telegram-santa/internal/domain"
-
-	// Import sqlite driver
+	// Import sqlite driver.
 	_ "modernc.org/sqlite"
 )
 

@@ -1,7 +1,9 @@
 package flags
 
 import (
+	"errors"
 	"flag"
+	"fmt"
 	"os"
 	"strings"
 )
@@ -36,15 +38,7 @@ Default = en
 `
 )
 
-type Flags struct {
-	Addr         string
-	Database     string
-	WebhookToken string
-	BotToken     string
-	Lang         string
-	Verbose      bool
-	Version      bool
-}
+var ErrRequiredFlagError = errors.New("flag required")
 
 // Retrieves the value of the environment variable named by the `key`.
 // It returns the value if variable present and value not empty.
@@ -55,6 +49,28 @@ func stringFromEnv(key string, def string) string {
 	}
 
 	return def
+}
+
+type Flags struct {
+	Addr         string
+	Database     string
+	WebhookToken string
+	BotToken     string
+	Lang         string
+	Verbose      bool
+	Version      bool
+}
+
+func (f *Flags) Validate() error {
+	if f.BotToken == "" {
+		return fmt.Errorf("%w: bot token is required", ErrRequiredFlagError)
+	}
+
+	if f.WebhookToken == "" {
+		return fmt.Errorf("%w: webhook token is required", ErrRequiredFlagError)
+	}
+
+	return nil
 }
 
 func Parse() Flags {

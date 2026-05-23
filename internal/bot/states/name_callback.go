@@ -49,7 +49,7 @@ func (c *ConfirmNameCallback) HandleUpdate(ctx context.Context, update *telegram
 	return nil
 }
 
-func (c *ConfirmNameCallback) tellRules(ctx context.Context, update *telegram.Update) error {
+func (c *ConfirmNameCallback) tellRules(_ context.Context, update *telegram.Update) error {
 	chatID, err := update.ChatID()
 	if err != nil {
 		return fmt.Errorf("failed to get chat id: %w", err)
@@ -64,7 +64,9 @@ func (c *ConfirmNameCallback) tellRules(ctx context.Context, update *telegram.Up
 
 	args := TemplateArgs{Price: c.EventPrice}
 
-	tmpl.Execute(&buf, args)
+	if err := tmpl.Execute(&buf, args); err != nil {
+		return fmt.Errorf("failed to execute template: %w", err)
+	}
 
 	messages := []string{i18n.T("great"), i18n.T("lets-tell-rules"), buf.String()}
 

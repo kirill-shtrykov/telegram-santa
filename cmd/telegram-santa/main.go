@@ -35,14 +35,8 @@ func run() int {
 
 	setupLogging(f.Verbose)
 
-	if f.BotToken == "" {
-		log.Error("Bot token is required")
-
-		return 1
-	}
-
-	if f.WebhookToken == "" {
-		log.Error("Webhook token is required")
+	if err := f.Validate(); err != nil {
+		log.Error("Invalid config", log.Any("error", err))
 
 		return 1
 	}

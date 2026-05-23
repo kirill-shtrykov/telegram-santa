@@ -59,7 +59,7 @@ func (c *ConfirmRulesCallback) askPresent(update *telegram.Update) error {
 	return nil
 }
 
-func (c *ConfirmRulesCallback) tellRulesAgain(ctx context.Context, update *telegram.Update) error {
+func (c *ConfirmRulesCallback) tellRulesAgain(_ context.Context, update *telegram.Update) error {
 	chatID, err := update.ChatID()
 	if err != nil {
 		return fmt.Errorf("failed to get chat id: %w", err)
